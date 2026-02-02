@@ -23,22 +23,13 @@ import {
     FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-    InputGroup,
-    InputGroupAddon,
-    InputGroupText,
-    InputGroupTextarea,
-} from "@/components/ui/input-group"
+
 
 const formSchema = z.object({
     title: z
-        .string()
-        .min(5, "Bug title must be at least 5 characters.")
-        .max(32, "Bug title must be at most 32 characters."),
-    description: z
-        .string()
-        .min(20, "Description must be at least 20 characters.")
-        .max(100, "Description must be at most 100 characters."),
+        .string().trim().nonempty("Title is required")
+        
+        
 })
 
 export function Signin() {
@@ -46,7 +37,6 @@ export function Signin() {
         resolver: zodResolver(formSchema),
         defaultValues: {
             title: "",
-            description: "",
         },
     })
 
@@ -76,7 +66,7 @@ export function Signin() {
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <form id="form-rhf-demo" onSubmit={form.handleSubmit(onSubmit)}>
+                <form onSubmit={form.handleSubmit(onSubmit)}>
                     <FieldGroup>
                         <Controller
                             name="title"
@@ -97,20 +87,18 @@ export function Signin() {
                             )}
                         />
                         <Controller
-                            name="description"
+                            name="title"
                             control={form.control}
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
                                     <FieldLabel htmlFor="fieldgroup-password">Password</FieldLabel>
                                         <Input
                                             id="fieldgroup-password"
-                                            placeholder="Enter your password."
                                             type="password"
+                                            placeholder="Enter your password."
+                                            className="bg-pink-100 focus:outline-none rounded-sm w-full "
                                         />
-                                    <FieldDescription>
-                                        Include steps to reproduce, expected behavior, and what
-                                        actually happened.
-                                    </FieldDescription>
+                                    
                                     {fieldState.invalid && (
                                         <FieldError errors={[fieldState.error]} />
                                     )}
@@ -121,11 +109,8 @@ export function Signin() {
                 </form>
             </CardContent>
             <CardFooter>
-                <Field orientation="horizontal">
-                    <Button type="button" variant="outline" onClick={() => form.reset()}>
-                        Reset
-                    </Button>
-                    <Button type="submit" form="form-rhf-demo">
+                <Field orientation="horizontal" className="flex items-center justify-center ">
+                    <Button type="submit" form="form-rhf-demo" className="w-80 ">
                         Submit
                     </Button>
                 </Field>
